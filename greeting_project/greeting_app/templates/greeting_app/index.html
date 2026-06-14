@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приветственное приложение Django</title>
+    <!-- Подключаем статический файл CSS для стилизации -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать!</h1>
+
+        <!-- Блок для отображения приветствия, если имя успешно отправлено -->
+        {% if greeting_message %}
+            <div class="alert alert-success">
+                {{ greeting_message }}
+            </div>
+        {% endif %}
+
+        <!-- Блок для отображения ошибки, если поле пустое -->
+        {% if error_message %}
+            <div class="alert alert-danger">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <!-- Форма для ввода имени -->
+        <form method="POST" action="">
+            <!-- Обязательный тег безопасности Django для защиты от CSRF-атак -->
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="user_name">Введите ваше имя:</label>
+                <!-- Поле ввода имени -->
+                <input type="text" id="user_name" name="user_name" placeholder="Например, Иван">
+            </div>
+            
+            <!-- Кнопка отправки формы -->
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
